@@ -43,3 +43,5 @@ python -m src.build_charts    # creates the HTML charts in charts/
 Then open `notebooks/analysis.ipynb` in VS Code.
 
 Built with Python, pandas and Plotly.
+
+**Live report:** https://titikshapant.github.io/netflix-growth-economics/
