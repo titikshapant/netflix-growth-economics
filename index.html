@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix: How It Makes Money From Content, Subscribers and Regions</title>
+<meta name="description" content="A data case study of Netflix's content efficiency, paid-sharing growth and regional revenue gaps, 2018-2023.">
+<style>
+  :root { --navy:#1B2A4A; --steel:#2C5F8A; --gold:#C9954C; --grey:#7B8EA8; --line:#DDE3EC; --soft:#F8F9FB; }
+  body { font-family: Helvetica, Arial, sans-serif; color: var(--navy); background:#fff;
+         max-width: 900px; margin: 0 auto; padding: 24px; line-height: 1.65; }
+  h1 { font-size: 2rem; border-bottom: 3px solid var(--gold); padding-bottom: 8px; }
+  h2 { margin-top: 48px; color: var(--steel); }
+  .byline { color: var(--grey); }
+  .tldr { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
+  .tldr div { flex: 1 1 200px; border: 1px solid var(--line); border-top: 3px solid var(--gold);
+              padding: 12px; background: var(--soft); }
+  .tldr b { display: block; font-size: 1.4rem; color: var(--steel); }
+  iframe { width: 100%; height: 520px; border: 1px solid var(--line); margin: 8px 0; }
+  .takeaway { background: var(--soft); border-left: 4px solid var(--steel); padding: 10px 14px; margin: 12px 0; }
+  .rec { background: #FBF6EE; border-left: 4px solid var(--gold); padding: 10px 14px; margin: 12px 0; }
+  .note { color: var(--grey); font-size: 0.9rem; }
+  a { color: var(--steel); }
+</style>
+</head>
+<body>
+
+<h1>Netflix: How It Makes Money From Content, Subscribers and Regions (2018-2023)</h1>
+<p class="byline">Titiksha Pant | IIT Jodhpur</p>
+
+<div class="tldr">
+  <div><b>2.10x to 2.38x</b>Revenue earned for every $1 of content cost, 2018 to 2023</div>
+  <div><b>29.5M vs 8.9M</b>Paying members added in 2023 vs 2022, after paid sharing began</div>
+  <div><b>17% vs 11%</b>APAC's share of members vs its share of revenue</div>
+</div>
+
+<h2>Why I did this</h2>
+<p>I use Netflix every single day. At some point I started wondering: how does a product I use this
+casually turn into a business worth billions? I wanted to understand the business behind the screen.</p>
+<p>I was especially curious about how audience behaviour and watch time affect a company like this.
+Netflix's financial reports do not include watch time, so in this version I looked at how the business
+shows up in money, subscribers and regions. Studying viewing behaviour is my next step.</p>
+<p>The project started as coursework for <i>Visualization and Storytelling with Data</i> at IIT Jodhpur.
+I wanted to go further than drawing charts. I wanted to practise turning raw numbers into a business
+decision, the way a real analyst would. I used an AI assistant as a guide while I built it. It explained
+ideas and reviewed my work. I made the decisions, wrote and ran the code, and checked the numbers myself.</p>
+
+<h2>The big idea: same data, different questions</h2>
+<p>Here is the most important thing I learned: <b>data alone does not tell you anything</b>.
+Two people can open the same Netflix reports. One says, "Revenue went up, nice." The other finds
+three different ways to make the business stronger. The numbers are identical. What changes is
+the questions each person asks.</p>
+<p>Here is how that played out in this project:</p>
+<ul>
+  <li><b>Looking only at revenue</b> says: it grew from $15.8B to $33.7B. Good news, but not very useful.
+      <b>Asking how content cost grew</b> says more: revenue grew about 2.1 times, while content cost grew
+      about 1.9 times. Netflix kept more of every dollar it earned.</li>
+  <li><b>Looking only at total subscribers</b> says: 260 million. <b>Asking how many were added each
+      quarter</b> says: Netflix actually lost members in early 2022, then added 29.5 million in 2023.</li>
+  <li><b>Looking only at average revenue per member</b> says: about $11 a month, which looks fine.
+      <b>Splitting it by region</b> says: $16.64 in the US and Canada, but only $7.31 in Asia-Pacific.</li>
+</ul>
+<p>Each question found a different lever for the business: <b>spend smarter</b>, <b>keep and convert more
+subscribers</b>, and <b>earn more in places where members pay less</b>. A business that depends on one lever
+is fragile. A business that understands several can grow in more than one direction. To me, that is what
+diversifying really means: not only selling more, but knowing more places to improve.</p>
+
+<h2>Data and method</h2>
+<p>All the numbers come from Netflix's own public reports: its yearly financial filings and its quarterly
+letters to shareholders. I typed them into simple spreadsheet files, then used Python (pandas) to
+calculate a few measures:</p>
+<ul>
+  <li><b>Content efficiency</b> = revenue divided by content cost. At 2.0x, Netflix earns $2 for every $1 of content cost.</li>
+  <li><b>Operating margin</b> = profit from running the business, as a share of revenue.</li>
+  <li><b>Net additions</b> = new paying members minus members who left in a period.</li>
+  <li><b>Revenue per member</b> = revenue divided by the number of members, per month.</li>
+</ul>
+<p>Charts were made with Plotly, so you can hover over any chart to see exact values.
+Sources: <a href="https://github.com/titikshapant/netflix-growth-economics/blob/main/data/DATA_SOURCES.md">data sources</a></p>
+
+<h2>1. Did Netflix earn more from each dollar it spent on content?</h2>
+<p><i>Why I asked:</i> content is Netflix's biggest cost. If revenue grows faster than content cost,
+the company keeps more of every dollar without spending more on shows.</p>
+<iframe src="charts/1_margin.html" loading="lazy" title="Revenue vs content cost"></iframe>
+<iframe src="charts/2_leverage.html" loading="lazy" title="Content share of revenue vs operating margin"></iframe>
+<div class="takeaway"><b>Takeaway.</b> Content efficiency rose from 2.10x to 2.38x, and operating margin
+doubled from about 10% to about 21%. Content taking a smaller share of revenue explains roughly half of
+that margin gain. The rest likely came from higher prices and other savings.</div>
+<div class="rec"><b>Recommendation.</b> Keep content spending steady and grow revenue through pricing and
+plan choices, instead of adding more shows just to add more shows.</div>
+
+<h2>2. What happened to growth after paid sharing started?</h2>
+<p><i>Why I asked:</i> in early 2022 Netflix was losing members. In 2023 it began charging people who shared
+passwords outside their household. I wanted to see if that worked.</p>
+<iframe src="charts/3_net_adds.html" loading="lazy" title="Quarterly net additions"></iframe>
+<div class="takeaway"><b>Takeaway.</b> Net additions jumped from about 8.9 million in 2022 to about 29.5
+million in 2023, and kept rising each quarter after the rollout. This suggests many people who were
+borrowing a login started paying. Other changes, like the cheaper ad plan, may have helped too, so
+this shows a link, not proof.</div>
+<div class="rec"><b>Recommendation.</b> Track new "formerly shared" accounts separately from long-time members,
+to see whether the growth lasts or fades.</div>
+
+<h3>A "what if" about cancellations</h3>
+<p>Netflix does not publish its cancellation rate (churn), so I could not measure it. Instead I built a
+scenario: <i>if</i> monthly churn were 2.1% and dropped by 0.8 percentage points, about 2 million fewer
+people would cancel each month. This chart is an illustration based on my assumption, not a finding.</p>
+<iframe src="charts/4_churn_scenario.html" loading="lazy" title="Churn scenario"></iframe>
+
+<h2>3. Which regions bring in less money than their members suggest?</h2>
+<p><i>Why I asked:</i> if a region has many members but low revenue, each member pays less. That is where
+there is still room to grow.</p>
+<iframe src="charts/5_region_gap.html" loading="lazy" title="Share of members vs share of revenue"></iframe>
+<iframe src="charts/6_region_bubble.html" loading="lazy" title="Revenue per member vs growth by region"></iframe>
+<div class="takeaway"><b>Takeaway.</b> Asia-Pacific has about 17% of members but only about 11% of revenue.
+Each member there pays less than half of what a US or Canada member pays, and the region is growing fast
+(about 19% in a year). Growth is moving toward places where Netflix earns less per person.</div>
+<div class="rec"><b>Recommendation.</b> Test a low-cost mobile or ad-supported plan in Asia-Pacific, with an
+easy path to upgrade, so Netflix grows both the number of members and what each one pays.</div>
+
+<h2>Bonus: is Netflix making more of its own shows?</h2>
+<p>Owning shows means Netflix does not depend on other studios who can take their content back.
+Produced content went from about 14% to about 50% of content cost.</p>
+<iframe src="charts/7_originals.html" loading="lazy" title="Licensed vs produced content cost"></iframe>
+
+<h2>What I learned</h2>
+<ul>
+  <li><b>A chart is an answer to a question.</b> I started with the question, then picked the chart.
+      That is why every chart title says what it found, not just what it shows.</li>
+  <li><b>Averages hide stories.</b> The global average revenue per member looked fine, while the regional
+      split showed a gap of more than double.</li>
+  <li><b>Check your sources.</b> I checked my numbers against Netflix's official filings and traced each one
+      back to where it came from.</li>
+  <li><b>Be honest about what the data cannot say.</b> Netflix does not publish churn, and paid sharing
+      launched alongside other changes. I labelled the scenario clearly and wrote "link", not "proof".</li>
+  <li><b>New skills:</b> calculating business measures with pandas, building interactive charts with
+      Plotly, and using Git and GitHub to publish my work.</li>
+  <li><b>What I would do next:</b> add viewing data (what people watch and for how long), look at the
+      ad-supported plan, and compare Netflix with other streaming services.</li>
+</ul>
+
+<h2>Limitations</h2>
+<ul>
+  <li>Netflix does not publish churn, so the churn chart is a scenario, not data.</li>
+  <li>"Content cost" is accounting cost (amortization), not cash spent.</li>
+  <li>Paid sharing launched alongside other changes, so the growth jump may not be caused by it alone.</li>
+  <li>Asia-Pacific member counts for 2022 are worked out by subtraction, not reported directly.</li>
+  <li>Regional revenue per member is a single-quarter snapshot (Q4 2023).</li>
+  <li>This version does not include watch time or viewing behaviour.</li>
+</ul>
+
+<h2>See the full working</h2>
+<p><a href="https://github.com/titikshapant/netflix-growth-economics/blob/main/notebooks/analysis.ipynb">Analysis notebook</a> |
+   <a href="https://github.com/titikshapant/netflix-growth-economics">GitHub repo</a></p>
+
+<p class="note">Originally developed as coursework for Visualization and Storytelling with Data at IIT Jodhpur.</p>
+</body>
+</html>
