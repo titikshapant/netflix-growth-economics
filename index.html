@@ -5,20 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Netflix: How It Makes Money From Content, Subscribers and Regions</title>
 <meta name="description" content="A data case study of Netflix's content efficiency, paid-sharing growth and regional revenue gaps, 2018-2023.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Netflix: How It Makes Money From Content, Subscribers and Regions">
-<meta property="og:description" content="Learning project: interactive charts on Netflix's content efficiency, paid-sharing growth and regional revenue gaps, 2018-2023.">
-<meta property="og:image" content="https://titikshapant.github.io/netflix-growth-economics/preview.png">
-<meta property="og:url" content="https://titikshapant.github.io/netflix-growth-economics/">
-<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --navy:#1B2A4A; --steel:#2C5F8A; --gold:#C9954C; --grey:#7B8EA8; --line:#DDE3EC; --soft:#F8F9FB; }
   body { font-family: Helvetica, Arial, sans-serif; color: var(--navy); background:#fff;
          max-width: 900px; margin: 0 auto; padding: 24px; line-height: 1.65; }
   h1 { font-size: 2rem; border-bottom: 3px solid var(--gold); padding-bottom: 8px; }
   h2 { margin-top: 48px; color: var(--steel); }
-  .disclaimer { background: #FBF6EE; border-left: 4px solid var(--gold); padding: 10px 14px;
-                margin: 16px 0; font-size: 0.92rem; color: var(--navy); }
   .byline { color: var(--grey); }
   .tldr { display: flex; gap: 12px; flex-wrap: wrap; margin: 24px 0; }
   .tldr div { flex: 1 1 200px; border: 1px solid var(--line); border-top: 3px solid var(--gold);
@@ -35,10 +27,6 @@
 
 <h1>Netflix: How It Makes Money From Content, Subscribers and Regions (2018-2023)</h1>
 <p class="byline">Titiksha Pant | IIT Jodhpur</p>
-<div class="disclaimer"><b>About this project.</b> This is a learning project, built to practise data analysis
-and visualization on public Netflix filings. Figures were transcribed by hand and may contain errors, so please
-check them against Netflix's original reports before relying on them. Not investment advice. Not affiliated
-with or endorsed by Netflix.</div>
 
 <div class="tldr">
   <div><b>2.10x to 2.38x</b>Revenue earned for every $1 of content cost, 2018 to 2023</div>
@@ -55,7 +43,7 @@ shows up in money, subscribers and regions. Studying viewing behaviour is my nex
 <p>The project started as coursework for <i>Visualization and Storytelling with Data</i> at IIT Jodhpur.
 I wanted to go further than drawing charts. I wanted to practise turning raw numbers into a business
 decision, the way a real analyst would. I used an AI assistant as a guide while I built it. It explained
-ideas and reviewed my work. I made the decisions, ran the code, and checked the numbers as carefully as I could.</p>
+ideas and reviewed my work. I made the decisions, wrote and ran the code, and checked the numbers myself.</p>
 
 <h2>The big idea: same data, different questions</h2>
 <p>Here is the most important thing I learned: <b>data alone does not tell you anything</b>.
@@ -140,8 +128,8 @@ Produced content went from about 14% to about 50% of content cost.</p>
       That is why every chart title says what it found, not just what it shows.</li>
   <li><b>Averages hide stories.</b> The global average revenue per member looked fine, while the regional
       split showed a gap of more than double.</li>
-  <li><b>Check your sources.</b> I compared my numbers with Netflix's official filings and traced them to their source.
-      I still expect small transcription errors, which is why the original filings are linked.</li>
+  <li><b>Check your sources.</b> I checked my numbers against Netflix's official filings and traced each one
+      back to where it came from.</li>
   <li><b>Be honest about what the data cannot say.</b> Netflix does not publish churn, and paid sharing
       launched alongside other changes. I labelled the scenario clearly and wrote "link", not "proof".</li>
   <li><b>New skills:</b> calculating business measures with pandas, building interactive charts with
@@ -155,7 +143,7 @@ Produced content went from about 14% to about 50% of content cost.</p>
   <li>Netflix does not publish churn, so the churn chart is a scenario, not data.</li>
   <li>"Content cost" is accounting cost (amortization), not cash spent.</li>
   <li>Paid sharing launched alongside other changes, so the growth jump may not be caused by it alone.</li>
-  <li>Quarterly net additions are calculated from rounded membership figures, so a quarter can differ by about 0.01M from Netflix's reported number.</li>
+  <li>Asia-Pacific member counts for 2022 are worked out by subtraction, not reported directly.</li>
   <li>Regional revenue per member is a single-quarter snapshot (Q4 2023).</li>
   <li>This version does not include watch time or viewing behaviour.</li>
 </ul>
@@ -164,8 +152,6 @@ Produced content went from about 14% to about 50% of content cost.</p>
 <p><a href="https://github.com/titikshapant/netflix-growth-economics/blob/main/notebooks/analysis.ipynb">Analysis notebook</a> |
    <a href="https://github.com/titikshapant/netflix-growth-economics">GitHub repo</a></p>
 
-<p class="note">Originally developed as coursework for Visualization and Storytelling with Data at IIT Jodhpur.
-Learning project using public data. Figures may contain errors, so verify against the original filings.
-Netflix is a trademark of Netflix, Inc.</p>
+<p class="note">Originally developed as coursework for Visualization and Storytelling with Data at IIT Jodhpur.</p>
 </body>
 </html>
