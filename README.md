@@ -4,6 +4,8 @@ Titiksha Pant | IIT Jodhpur
 
 *Originally developed as coursework for Visualization and Storytelling with Data at IIT Jodhpur, then extended into this portfolio case study.*
 
+> **Note:** This is a learning project built on public Netflix filings. Figures were transcribed by hand and may contain errors, so please verify them against the original reports before relying on them. Not investment advice. Not affiliated with or endorsed by Netflix.
+
 ## Questions
 1. Did revenue grow faster than content cost, and how much margin did that unlock?
 2. What happened to subscriber growth after paid sharing launched?
@@ -43,3 +45,5 @@ python -m src.build_charts    # creates the HTML charts in charts/
 Then open `notebooks/analysis.ipynb` in VS Code.
 
 Built with Python, pandas and Plotly.
+
+**Live report:** https://titikshapant.github.io/netflix-growth-economics/
