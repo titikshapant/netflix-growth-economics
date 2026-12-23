@@ -2,3 +2,7 @@
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+git status
+git add .
+git commit -m "Update index.html and add preview image"
+git push
